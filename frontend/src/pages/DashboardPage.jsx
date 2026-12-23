@@ -1,14 +1,15 @@
-import { Link } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
 import { getContent, levels, sections } from '../data'
 
 export default function DashboardPage() {
+  const { user } = useOutletContext()
   return (
     <>
       <PageHeader
-        title="Dashboard"
+        title={user ? 'My dashboard' : 'Dashboard'}
         jp="ダッシュボード"
-        subtitle="Every level and every lesson, in one place."
+        subtitle={user ? `Hi, ${user.label}. What would you like to study today?` : 'Every level and every lesson, in one place.'}
         back="/"
       />
       <section className="section-tight">

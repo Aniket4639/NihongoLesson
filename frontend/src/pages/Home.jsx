@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import { levels, realLife, sections } from '../data'
 
 const gallery = [
@@ -9,19 +9,22 @@ const gallery = [
 ]
 
 export default function Home() {
+  const { user } = useOutletContext()
   return (
     <>
       <section className="hero" style={{ backgroundImage: 'url(/images/tokyo-tower.jpg)' }}>
         <div className="hero-overlay" />
         <div className="container hero-content">
-          <p className="hero-kicker">日本語を学ぼう</p>
+          <p className="hero-kicker">{user ? `Welcome back, ${user.label}` : '日本語を学ぼう'}</p>
           <h1>Learn Japanese,<br />one step at a time.</h1>
           <p className="hero-text">
             Vocabulary, grammar, kanji and reading for every JLPT level — plus the Japanese you
             will actually hear in Tokyo.
           </p>
           <div className="hero-actions">
-            <Link to="/level/n5" className="btn btn-primary">Start with N5</Link>
+            <Link to={user ? '/dashboard' : '/level/n5'} className="btn btn-primary">
+              {user ? 'My dashboard' : 'Start with N5'}
+            </Link>
             <Link to="/real-life" className="btn btn-ghost">Real-life Japanese</Link>
           </div>
         </div>
