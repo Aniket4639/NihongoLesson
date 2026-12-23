@@ -9,8 +9,9 @@ const startServer = async () => {
       dbName: "NodeJS1",
       autoSelectFamily: false,
     });
-    app.listen(5050, () => {
-      console.log("🚀 NihongoLesson backend server running on port 5050");
+    const port = process.env.PORT || 5050;
+    app.listen(port, () => {
+      console.log(`🚀 NihongoLesson backend server running on port ${port}`);
     });
   } catch (err) {
     console.error("❌ Failed to connect to DB:", err);

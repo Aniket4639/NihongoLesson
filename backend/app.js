@@ -18,7 +18,7 @@ const app = express();
 // errors, static files, and early API route exits.
 app.use(helmet());
 app.use(cors({
-  origin: "http://localhost:5173"
+  origin: (process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/+$/, "")
 }))
 app.use(express.json());
 
