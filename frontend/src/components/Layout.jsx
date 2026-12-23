@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import AuthButton from './AuthButton'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { levels } from '../data'
 
@@ -19,6 +20,18 @@ function ScrollToTop() {
 
 export default function Layout() {
   const { pathname } = useLocation()
+  const [user, setUser] = useState(() => {
+    const label = sessionStorage.getItem('nihongo.displayName')
+    return label ? { label } : null
+  })
+
+  function changeUser(nextUser) {
+    // Display state only. API authorization belongs to the server.
+    if (nextUser) sessionStorage.setItem('nihongo.displayName', nextUser.label)
+    else sessionStorage.removeItem('nihongo.displayName')
+    setUser(nextUser)
+  }
+
   const overHero = pathname === '/'
 
   return (
@@ -40,10 +53,11 @@ export default function Layout() {
             <NavLink to="/dashboard">Dashboard</NavLink>
             <NavLink to="/about">About</NavLink>
           </nav>
+          <AuthButton user={user} onUserChange={changeUser} />
         </div>
       </header>
       <main>
-        <Outlet />
+        <Outlet context={{ user }} />
       </main>
       <footer className="footer">
         <div className="container">

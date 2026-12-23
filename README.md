@@ -1,16 +1,17 @@
 # Nihongo Lesson 日本語
 
 A static Japanese learning site: JLPT N5–N1 and Business Japanese.
-React + Vite + React Router. No backend; all content lives in `src/data`.
+React + Vite + React Router. The app lives in `frontend/`, with content in `frontend/src/data`. The `backend/` directory is reserved for future work.
 
 ## Run
 
 ```
-npm install
-npm run dev
+cd frontend
+yarn install
+yarn dev
 ```
 
-## Structure
+## Frontend structure
 
 ```
 src/
